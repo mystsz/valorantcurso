@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ - Valorant Curso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #070707 80%, #1a2238 100%);
+      color: #f4f4f4;
+      font-family: 'Montserrat', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .container {
+      background: #141414;
+      border: 1.5px solid #223b60;
+      border-radius: 18px;
+      box-shadow: 0 4px 32px 0 #223b6040;
+      padding: 2.4rem 2rem 2rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      margin-top: 40px;
+    }
+    .title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #2196f3;
+      margin-bottom: 1.1rem;
+      text-shadow: 0 0 8px #223b6040;
+    }
+    .faq {
+      margin-top: 2.2rem;
+      text-align: left;
+      background: #181818;
+      border-radius: 10px;
+      padding: 1.05rem 1rem;
+      box-shadow: 0 0 8px #223b6020;
+      font-size: 0.98rem;
+    }
+    .faq-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #2196f3;
+      margin-bottom: 0.6rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .faq-item {
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #223b6020;
+      padding-bottom: 0.7rem;
+      cursor: pointer;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    .faq-question {
+      color: #bcdcff;
+      font-weight: 600;
+      font-size: 1em;
+      margin-bottom: 0.2em;
+      transition: color 0.2s;
+      padding-left: 0;
+      position: relative;
+    }
+    .faq-question::before {
+      content: "+";
+      color: #2196f3;
+      font-weight: bold;
+      margin-right: 0.7em;
+      font-size: 1.2em;
+      vertical-align: middle;
+      transition: color 0.2s;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(.4,0,.2,1);
+      color: #e2eafc;
+      font-size: 0.97em;
+      margin-top: 0.25em;
+      padding-left: 1.8em;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      margin-bottom: 0.8em;
+    }
+    .faq-item.active .faq-question {
+      color: #2196f3;
+    }
+    .faq-item.active .faq-question::before {
+      content: "-";
+      color: #2196f3;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 1.7rem;
+      color: #2196f3;
+      background: #181818;
+      border-radius: 8px;
+      padding: 0.5em 1.2em;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 12px #223b6020;
+      transition: background 0.18s, color 0.15s;
+    }
+    .back-link:hover {
+      background: #223b60;
+      color: #fff;
+    }
+    .footer {
+      margin-top: 38px;
+      color: #6c93c4;
+      font-size: 0.98rem;
+      opacity: 0.7;
+      text-align: center;
+      padding-bottom: 20px;
+      z-index: 1;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 1.3rem 0.7rem 1.2rem 0.7rem; }
+      .title { font-size: 1.2rem;}
+      .faq { font-size: 0.92rem; padding: 0.8rem 0.7rem;}
+      .footer { font-size: 0.92rem;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">FAQ (Perguntas Frequentes)</div>
+    <div class="faq">
+      <div class="faq-title">Tire suas dúvidas</div>
+      <div class="faq-item">
+        <div class="faq-question">Como baixar o curso?</div>
+        <div class="faq-answer">Após o login, clique em "Baixar Curso" para fazer download do material em PDF.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Qual a melhor sensibilidade?</div>
+        <div class="faq-answer">Não existe sensibilidade perfeita. Teste, ajuste e encontre a que te deixa mais confortável e preciso. Confira as configs dos pro players para referência.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Qual treino diário é recomendado?</div>
+        <div class="faq-answer">Pratique tracking e flick pelo menos 15 minutos por dia no Aim Lab ou outro treino personalizado. Consistência é fundamental!</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Como entrar em contato para dúvidas?</div>
+        <div class="faq-answer">Use o botão de suporte ou envie mensagem para nosso WhatsApp/e-mail disponível na área do aluno.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">Posso compartilhar o material?</div>
+        <div class="faq-answer">O curso é exclusivo para alunos. Evite compartilhar para valorizar seu acesso e ajudar o projeto a crescer!</div>
+      </div>
+    </div>
+    <a class="back-link" href="index.html">&larr; Voltar para Área do Aluno</a>
+  </div>
+  <div class="footer">
+    &copy; 2025 Valorant Curso • Powered by cursovalorant
+  </div>
+  <script>
+    document.querySelectorAll('.faq-item').forEach(function(item) {
+      item.addEventListener('click', function() {
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>

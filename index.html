@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Área do Aluno - Valorant Curso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0; padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #070707 80%, #1a2238 100%);
+      color: #f4f4f4;
+      font-family: 'Montserrat', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    #particles-bg {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.45;
+      background: transparent;
+    }
+    .container {
+      background: #141414;
+      border: 1.5px solid #223b60;
+      border-radius: 18px;
+      box-shadow: 0 4px 32px 0 #223b6040;
+      width: 100%; max-width: 440px; text-align: center;
+      position: relative; z-index: 2;
+      margin-top: 30px;
+      padding: 2rem 1.2rem 1.2rem 1.2rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .logo { margin-bottom: 1rem; animation: pulseGlow 2.5s infinite;}
+    @keyframes pulseGlow {
+      0%,100% { filter: drop-shadow(0 0 12px #2196f3a0);}
+      50% { filter: drop-shadow(0 0 25px #2196f3ff);}
+    }
+    .logo svg { width: 44px; height: 44px; display: block;}
+    .title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #2196f3;
+      margin-bottom: 0.5rem;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 8px #223b6040;
+    }
+    .subtitle {
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin-bottom: 1.1rem;
+      color: #bcdcff;
+      opacity: 0.96;
+    }
+    .download-btn {
+      display: inline-block;
+      margin: 12px auto 18px auto;
+      padding: 0.9em 2.2em;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+      background: #223b60;
+      border: none;
+      border-radius: 999px;
+      box-shadow: 0 0 12px 0 #223b6060;
+      cursor: pointer;
+      outline: none;
+      transition: background 0.19s, color 0.19s, transform 0.18s, box-shadow 0.18s;
+      text-decoration: none;
+    }
+    .download-btn:hover { background: #2196f3; color: #141414; transform: scale(1.05);}
+    .download-btn:active { background: #2196f3; color: #181818; transform: scale(0.97);}
+    .bonus, .dicas {
+      background: #181818;
+      border-radius: 11px;
+      box-shadow: 0 0 8px #223b6020;
+      margin: 0.7rem auto 0.7rem auto;
+      padding: 0.8rem 1.1rem;
+      font-size: 1rem;
+      text-align: left;
+      width: 100%;
+      max-width: 370px;
+    }
+    .bonus-title, .tips-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #2196f3;
+      margin-bottom: 0.35rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .bonus ul, .dicas ul { margin: 0; padding-left: 1.1em;}
+    .dicas li { margin-bottom: 0.25em; line-height: 1.45;}
+    /* Cards */
+    .area-links {
+      width: 100%;
+      max-width: 370px;
+      margin: 0.8rem auto 0.2rem auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+    .area-card {
+      background: #181818;
+      border-radius: 9px;
+      box-shadow: 0 0 8px #223b6020;
+      display: flex;
+      align-items: center;
+      padding: 0.85em 1.1em;
+      margin: 0.1rem 0;
+      min-height: 54px;
+      width: 100%;
+      transition: background .18s, box-shadow .18s, transform .19s;
+      cursor: pointer;
+      text-align: left;
+      position: relative;
+    }
+    .area-card:hover {
+      background: #223b60;
+      color: #fff;
+      box-shadow: 0 0 16px #2196f380;
+      transform: scale(1.03) translateY(-2px);
+    }
+    .area-card:active { background: #2196f3; color: #181818; transform: scale(0.97);}
+    .card-icon {
+      font-size: 1.5em;
+      margin-right: 0.8em;
+      animation: iconPop 1.3s infinite cubic-bezier(.4,0,.2,1);
+      display: flex;
+      align-items: center;
+    }
+    @keyframes iconPop {
+      0%,100% { transform: scale(1);}
+      50% { transform: scale(1.15);}
+    }
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card-title {
+      font-size: 1.05em;
+      font-weight: 700;
+      color: #2196f3;
+      margin-bottom: 0.1em;
+    }
+    .card-desc {
+      font-size: 0.98em;
+      color: #bcdcff;
+      opacity: 0.9;
+      font-weight: 500;
+      margin-bottom: 0;
+    }
+    /* Login */
+    .login-area {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      padding-bottom: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .login-label {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #bcdcff;
+      margin-bottom: 0.7rem;
+      letter-spacing: 0.5px;
+      text-align: left;
+      width: 100%;
+      max-width: 300px;
+    }
+    .login-input {
+      font-size: 1.13rem;
+      padding: 0.45em 1em;
+      border-radius: 999px;
+      border: 1.6px solid #223b60;
+      background: #181818;
+      color: #fff;
+      outline: none;
+      margin-bottom: 1rem;
+      width: 100%;
+      max-width: 220px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      text-align: center;
+      box-shadow: 0 0 0px #2196f3;
+    }
+    .login-input:focus { border-color: #2196f3; box-shadow: 0 0 8px #2196f3;}
+    .login-btn {
+      display: inline-block;
+      padding: 0.7em 2em;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+      background: #223b60;
+      border: none;
+      border-radius: 999px;
+      box-shadow: 0 0 12px 0 #223b6060;
+      cursor: pointer;
+      outline: none;
+      transition: background 0.19s, color 0.19s, transform 0.18s, box-shadow 0.18s;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-btn:hover { background: #2196f3; color: #141414; transform: scale(1.05);}
+    .login-btn:active { background: #2196f3; color: #181818; transform: scale(0.97);}
+    .login-error { color: #ff5e5e; font-size: 0.97rem; margin-top: 0.5rem; min-height: 1.1em;}
+    /* Outras áreas */
+    .fade-in { opacity: 0; transform: translateY(30px); animation: fadeInArea .7s cubic-bezier(.4,0,.2,1) forwards;}
+    @keyframes fadeInArea { to { opacity: 1; transform: translateY(0);} }
+    .pro-area-content, .faq-area-content {
+      margin-top: 1.2rem;
+      background: #181818;
+      border-radius: 10px;
+      padding: 1.05rem 1rem;
+      box-shadow: 0 0 8px #223b6020;
+      font-size: 0.99rem;
+      text-align: left;
+      width: 100%;
+      max-width: 370px;
+      margin-left: auto; margin-right: auto;
+    }
+    .pro-player { margin-bottom: 1.2em; padding-bottom: 1em; border-bottom: 1px solid #223b6030;}
+    .pro-player:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
+    .pro-name { font-weight: 700; color: #bcdcff; font-size: 1.07rem; letter-spacing: 0.5px; margin-bottom: 0.1em;}
+    .pro-label { color: #2196f3; font-weight: 600; margin-right: 0.2em; font-size: 0.97em;}
+    .faq-title { font-size: 1.1rem; font-weight: 700; color: #2196f3; margin-bottom: 0.6rem; letter-spacing: 1px; text-transform: uppercase;}
+    .faq-item { margin-bottom: 1rem; border-bottom: 1px solid #223b6020; padding-bottom: 0.7rem; cursor: pointer; transition: background .19s;}
+    .faq-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0;}
+    .faq-question {
+      color: #bcdcff; font-weight: 600; font-size: 1em; margin-bottom: 0.2em; transition: color 0.2s;
+      padding-left: 0; position: relative; display: flex; align-items: center;
+    }
+    .faq-question::before {
+      content: "+"; color: #2196f3; font-weight: bold; margin-right: 0.7em; font-size: 1.2em; vertical-align: middle; transition: color 0.2s;
+    }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(.4,0,.2,1), opacity 0.3s;
+      color: #e2eafc; font-size: 0.97em; margin-top: 0.25em; padding-left: 1.8em;
+      opacity: 0;
+    }
+    .faq-item.active { background: #223b6015;}
+    .faq-item.active .faq-answer {
+      max-height: 200px; opacity: 1; margin-bottom: 0.8em;
+      animation: fadeInFaqAnswer .5s;
+    }
+    .faq-item.active .faq-question { color: #2196f3;}
+    .faq-item.active .faq-question::before { content: "-"; color: #2196f3;}
+    @keyframes fadeInFaqAnswer { from { opacity: 0;} to { opacity: 1;} }
+    .back-link {
+      display: inline-block;
+      margin-top: 1.5rem;
+      color: #2196f3;
+      background: #223b60;
+      border-radius: 999px;
+      padding: 0.7em 2em;
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      box-shadow: 0 0 12px #223b6060;
+      border: none;
+      outline: none;
+      transition: background 0.2s, color 0.2s, transform 0.18s, box-shadow 0.18s;
+      cursor: pointer;
+    }
+    .back-link:hover { background: #2196f3; color: #141414; transform: translateY(-2px) scale(1.04);}
+    .back-link:active { background: #2196f3; color: #181818; transform: scale(0.96);}
+    .logout-btn {
+      display: inline-block;
+      margin: 0.8rem auto 0 auto;
+      color: #ff5e5e;
+      background: #181818;
+      border-radius: 999px;
+      padding: 0.6em 1.7em;
+      font-weight: 700;
+      font-size: 1.01rem;
+      letter-spacing: 1px;
+      text-decoration: none;
+      box-shadow: 0 0 10px #223b6030;
+      border: none;
+      outline: none;
+      transition: background 0.19s, color 0.19s, transform 0.18s;
+      cursor: pointer;
+    }
+    .logout-btn:hover { background: #ff5e5e; color: #fff; transform: scale(1.05);}
+    .logout-btn:active { background: #ff5e5e; color: #181818; transform: scale(0.96);}
+    .footer { margin-top: 22px; color: #6c93c4; font-size: 0.93rem; opacity: 0.7; text-align: center; padding-bottom: 10px;}
+    @media (max-width: 600px) {
+      .container { max-width: 97vw; padding: 1rem 0.2rem 1rem 0.2rem;}
+      .logo svg { width: 30px; height: 30px;}
+      .title { font-size: 1.13rem;}
+      .subtitle { font-size: 0.93rem;}
+      .download-btn, .login-btn, .back-link, .logout-btn { font-size: 0.93rem; padding: 0.6em 1.1em;}
+      .bonus, .dicas, .area-links, .pro-area-content, .faq-area-content { font-size: 0.92rem; padding: 0.5rem 0.3rem;}
+      .footer { font-size: 0.89rem;}
+      .area-card { min-width: 120px; padding: 0.65em 0.4em; font-size: 0.93em;}
+      .area-links { gap: 0.25rem;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas para partículas -->
+  <canvas id="particles-bg"></canvas>
+  <div class="container">
+    <!-- Login Area -->
+    <div id="login-area" class="login-area fade-in">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" fill="none">
+          <polygon points="0,0 17,30 32,0 25,0 17,16 7,0" fill="#2196f3"/>
+        </svg>
+      </div>
+      <div class="title">ÁREA DO ALUNO</div>
+      <label class="login-label" for="senha">Insira a senha para acessar:</label>
+      <input class="login-input" type="password" id="senha" placeholder="Digite sua senha de acesso...">
+      <button class="login-btn" onclick="verificarLogin()">Entrar</button>
+      <div id="login-error" class="login-error"></div>
+    </div>
+
+    <!-- Dashboard inicial pós-login -->
+    <div id="dashboard-area" style="display:none;" class="fade-in">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" fill="none">
+          <polygon points="0,0 17,30 32,0 25,0 17,16 7,0" fill="#2196f3"/>
+        </svg>
+      </div>
+      <div class="title">ÁREA DO ALUNO</div>
+      <div class="subtitle">
+        Bem-vindo, aluno!<br>
+        Faça o download do curso, veja bônus e acesse áreas exclusivas:
+      </div>
+      <a class="download-btn" href="curso-valorant.pdf" download>Baixar Curso</a>
+      <div class="bonus">
+        <div class="bonus-title">BÔNUS EXCLUSIVO</div>
+        <ul>
+          <li>Vídeo extra: <a href="https://youtu.be/tutoriaisvalorant" target="_blank" style="color:#2196f3;">Como evoluir sua mira</a></li>
+          <li>PDF: <a href="bonus-dicas.pdf" download style="color:#2196f3;">Dicas Avançadas</a></li>
+        </ul>
+      </div>
+      <div class="dicas">
+        <div class="tips-title">DICAS RÁPIDAS</div>
+        <ul>
+          <li>Pratique tracking e flick com treino diário.</li>
+          <li>Ajuste sua sensibilidade para precisão máxima.</li>
+          <li>Use o Aim Lab para evoluir seu reflexo.</li>
+          <li>Posicione bem o mouse e mantenha a postura.</li>
+          <li>Evite movimentos bruscos, seja consistente.</li>
+        </ul>
+      </div>
+      <!-- Cards de navegação -->
+      <div class="area-links">
+        <div class="area-card" onclick="mostrarArea('pro')">
+          <span class="card-icon">🎯</span>
+          <span class="card-info">
+            <span class="card-title">Configs dos Pro Players</span>
+            <span class="card-desc">Veja sensibilidade, crosshair e resolução dos melhores.</span>
+          </span>
+        </div>
+        <div class="area-card" onclick="mostrarArea('faq')">
+          <span class="card-icon">❓</span>
+          <span class="card-info">
+            <span class="card-title">FAQ</span>
+            <span class="card-desc">Tire dúvidas sobre mira, treino e acesso.</span>
+          </span>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="logout()">Sair / Logout</button>
+    </div>
+
+    <!-- Configs dos Pro Players -->
+    <div id="pro-area" style="display:none;" class="fade-in">
+      <div class="title">Configs dos Pro Players</div>
+      <div class="pro-area-content">
+        <div class="pro-player">
+          <div class="pro-name">aspas (LOUD)</div>
+          <div><span class="pro-label">Sens:</span> 0.44 (800 DPI)</div>
+          <div><span class="pro-label">Crosshair:</span> 1;4;2;0;1;0</div>
+          <div><span class="pro-label">Resolução:</span> 1920x1080</div>
+          <div><span class="pro-label">Monitor:</span> 240Hz</div>
+        </div>
+        <div class="pro-player">
+          <div class="pro-name">Sacy (Sentinels)</div>
+          <div><span class="pro-label">Sens:</span> 0.34 (1600 DPI)</div>
+          <div><span class="pro-label">Crosshair:</span> 1;2;0;0;1;0</div>
+          <div><span class="pro-label">Resolução:</span> 1920x1080</div>
+          <div><span class="pro-label">Monitor:</span> 240Hz</div>
+        </div>
+        <div class="pro-player">
+          <div class="pro-name">TenZ (Sentinels)</div>
+          <div><span class="pro-label">Sens:</span> 0.4 (800 DPI)</div>
+          <div><span class="pro-label">Crosshair:</span> 1;4;2;0;0;0</div>
+          <div><span class="pro-label">Resolução:</span> 1920x1080</div>
+          <div><span class="pro-label">Monitor:</span> 360Hz</div>
+        </div>
+        <div class="pro-player">
+          <div class="pro-name">Derke (Fnatic)</div>
+          <div><span class="pro-label">Sens:</span> 0.68 (400 DPI)</div>
+          <div><span class="pro-label">Crosshair:</span> 0;2;0;0;1;0</div>
+          <div><span class="pro-label">Resolução:</span> 1920x1080</div>
+          <div><span class="pro-label">Monitor:</span> 240Hz</div>
+        </div>
+      </div>
+      <button class="back-link" onclick="mostrarArea('dashboard')">&larr; Voltar para Área do Aluno</button>
+    </div>
+
+    <!-- FAQ Dinâmico -->
+    <div id="faq-area" style="display:none;" class="fade-in">
+      <div class="title">FAQ (Perguntas Frequentes)</div>
+      <div class="faq-area-content">
+        <div class="faq-title">Tire suas dúvidas</div>
+        <div class="faq-item">
+          <div class="faq-question">Como baixar o curso?</div>
+          <div class="faq-answer">Após o login, clique em "Baixar Curso" para fazer download do material em PDF.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Qual a melhor sensibilidade?</div>
+          <div class="faq-answer">Não existe sensibilidade perfeita. Teste, ajuste e encontre a que te deixa mais confortável e preciso. Confira as configs dos pro players para referência.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Qual treino diário é recomendado?</div>
+          <div class="faq-answer">Pratique tracking e flick pelo menos 15 minutos por dia no Aim Lab ou outro treino personalizado. Consistência é fundamental!</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Como entrar em contato para dúvidas?</div>
+          <div class="faq-answer">Use o botão de suporte ou envie mensagem para nosso WhatsApp/e-mail disponível na área do aluno.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">Posso compartilhar o material?</div>
+          <div class="faq-answer">O curso é exclusivo para alunos. Evite compartilhar para valorizar seu acesso e ajudar o projeto a crescer!</div>
+        </div>
+      </div>
+      <button class="back-link" onclick="mostrarArea('dashboard')">&larr; Voltar para Área do Aluno</button>
+    </div>
+  </div>
+  <div class="footer">
+    &copy; 2025 Valorant Curso • Powered by cursovalorant
+  </div>
+  <script>
+    // Senha de acesso
+    const senhaCorreta = "1234";
+    function verificarLogin() {
+      const senhaInput = document.getElementById("senha");
+      const erro = document.getElementById("login-error");
+      if (senhaInput.value === senhaCorreta) {
+        document.getElementById("login-area").style.display = "none";
+        mostrarArea('dashboard');
+        erro.textContent = "";
+      } else {
+        erro.textContent = "Senha incorreta. Tente novamente.";
+        senhaInput.value = "";
+        senhaInput.focus();
+      }
+    }
+    document.getElementById("senha").addEventListener("keyup", function(e){
+      if (e.key === "Enter") {
+        verificarLogin();
+      }
+    });
+    function mostrarArea(area) {
+      document.getElementById("dashboard-area").style.display = "none";
+      document.getElementById("pro-area").style.display = "none";
+      document.getElementById("faq-area").style.display = "none";
+      ['dashboard-area','pro-area','faq-area'].forEach(id=>{
+        const el = document.getElementById(id);
+        el && el.classList.remove('fade-in');
+        void el && el.offsetWidth;
+      });
+      if (area === 'dashboard') {
+        const el = document.getElementById("dashboard-area");
+        el.style.display = "block";
+        el.classList.add('fade-in');
+      }
+      if (area === 'pro') {
+        const el = document.getElementById("pro-area");
+        el.style.display = "block";
+        el.classList.add('fade-in');
+      }
+      if (area === 'faq') {
+        const el = document.getElementById("faq-area");
+        el.style.display = "block";
+        el.classList.add('fade-in');
+        setTimeout(() => {
+          document.querySelectorAll('.faq-item').forEach(function(item) {
+            item.onclick = function() { item.classList.toggle('active'); };
+          });
+        }, 150);
+      }
+    }
+    function logout() {
+      document.getElementById("dashboard-area").style.display = "none";
+      document.getElementById("pro-area").style.display = "none";
+      document.getElementById("faq-area").style.display = "none";
+      document.getElementById("login-area").style.display = "flex";
+      document.getElementById("senha").value = "";
+      document.getElementById("login-error").textContent = "";
+      document.getElementById("senha").focus();
+    }
+
+    // ANIMAÇÃO DE PARTÍCULAS AZUIS
+    const canvas = document.getElementById('particles-bg');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let w = window.innerWidth, h = window.innerHeight;
+
+    function resizeCanvas() {
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w;
+      canvas.height = h;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createParticles(num) {
+      particles = [];
+      for(let i=0; i<num; i++) {
+        let radius = Math.random() * 2.5 + 1.5;
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: radius,
+          alpha: Math.random() * 0.5 + 0.3,
+          speed: Math.random() * 0.5 + 0.2,
+          angle: Math.random() * 2 * Math.PI
+        });
+      }
+    }
+    // Leve: 30 partículas desktop, 15 mobile
+    createParticles(window.innerWidth < 700 ? 15 : 30);
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, w, h);
+      for(let p of particles) {
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2, false);
+        ctx.fillStyle = "#2196f3";
+        ctx.shadowColor = "#2196f3";
+        ctx.shadowBlur = 8;
+        ctx.fill();
+        ctx.restore();
+        // Movimento suave diagonal
+        p.x += Math.cos(p.angle) * p.speed;
+        p.y += Math.sin(p.angle) * p.speed * 0.7;
+        // Reposiciona se sair da tela
+        if(p.x > w+10) p.x = -10;
+        if(p.x < -10) p.x = w+10;
+        if(p.y > h+10) p.y = -10;
+        if(p.y < -10) p.y = h+10;
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>

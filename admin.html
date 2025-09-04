@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Painel do Administrador - Valorant Curso</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <style>
+    :root {
+      --primary: #2196f3;
+      --primary-dark: #223b60;
+      --bg-dark: #141414;
+      --bg-panel: #181818;
+      --text-light: #bcdcff;
+      --danger: #ff5e5e;
+      --success: #1ee35e;
+      --card-radius: 16px;
+      --shadow: 0 6px 32px 0 #223b6040;
+    }
+    body {
+      margin: 0; padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #070707 80%, #1a2238 100%);
+      color: #f4f4f4;
+      font-family: 'Montserrat', Arial, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .login-wrapper {
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+    }
+    .login-box {
+      background: var(--bg-panel);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+      padding: 2.3rem 2.2rem 2.2rem 2.2rem;
+      display: flex; flex-direction: row;
+      min-width: 540px; max-width: 680px;
+      gap: 0;
+    }
+    .login-info {
+      flex: 1.1; padding-right: 2.2rem; display: flex; flex-direction: column; justify-content: center;
+      border-right: 1.5px solid #223b6040;
+    }
+    .login-logo {
+      margin-bottom: 1.3rem;
+      text-align: left;
+    }
+    .login-logo svg {
+      width: 56px; height: 56px; filter: drop-shadow(0 0 16px #2196f3aa);
+    }
+    .login-title {
+      font-size: 2.05rem; font-weight: 700; color: var(--primary); margin-bottom: 1.1rem; letter-spacing: 1.5px;
+      text-shadow: 0 0 12px #2196f340;
+    }
+    .login-subtitle {
+      font-size: 1.18rem; color: var(--text-light); font-weight: 500; opacity: 0.92;
+    }
+    .login-form {
+      flex: 1; padding-left: 2.1rem; display: flex; flex-direction: column; justify-content: center;
+    }
+    .form-label {
+      font-size: 1.13rem; font-weight: 600; color: var(--primary); margin-bottom: 0.6rem;
+    }
+    .form-input {
+      font-size: 1.13rem; padding: 0.7em 1em; border-radius: 999px; border: 2px solid var(--primary-dark);
+      background: var(--bg-dark); color: #fff; outline: none; margin-bottom: 1rem; width: 100%; max-width: 240px;
+      transition: border-color 0.2s, box-shadow 0.2s; text-align: left;
+    }
+    .form-input:focus { border-color: var(--primary); box-shadow: 0 0 8px var(--primary);}
+    .form-row { display: flex; align-items: center; gap: 0.5em;}
+    .form-check { accent-color: var(--primary); margin-right: 0.6em;}
+    .form-btn {
+      background: var(--primary); color: #fff;
+      font-size: 1.18rem; font-weight: 700; border: none; border-radius: 999px;
+      box-shadow: 0 0 10px #223b6060;
+      padding: 0.89em 2.2em; margin-top: 0.9rem;
+      cursor: pointer; transition: background 0.18s, color 0.18s, transform 0.18s;
+    }
+    .form-btn:hover { background: #1a80d0; color: #fff; transform: scale(1.04);}
+    .login-error { color: var(--danger); font-size: 1.07rem; margin-top: 6px; min-height: 1.1em;}
+    /* DASHBOARD */
+    .dashboard {
+      width: 100vw; height: 100vh; background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      position: fixed; top: 0; left: 0;
+    }
+    .panel-main {
+      background: var(--bg-panel);
+      border-radius: var(--card-radius);
+      box-shadow: var(--shadow);
+      width: 1060px; height: 610px;
+      display: flex; flex-direction: row;
+      position: relative;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 82px; background: var(--bg-dark); border-top-left-radius: var(--card-radius); border-bottom-left-radius: var(--card-radius);
+      display: flex; flex-direction: column; align-items: center; padding: 1.7em 0 1em 0; gap: 1.1em; box-shadow: 2px 0 14px #223b6010;
+    }
+    .sidebar-btn {
+      background: none; border: none; color: var(--text-light); font-size: 2.1em; padding: 0.27em;
+      margin-bottom: 0.2em; border-radius: 11px; cursor: pointer; transition: background .15s, color .18s;
+      outline: none;
+    }
+    .sidebar-btn.active, .sidebar-btn:hover {
+      background: #223b60; color: #fff;
+    }
+    .sidebar-logo { margin-bottom: 2.5em;}
+    .sidebar-logo svg { width: 38px; height: 38px; filter: drop-shadow(0 0 12px #2196f3aa);}
+    .panel-content {
+      flex: 1; padding: 2.3em 2.8em 2em 2.5em;
+      overflow: auto;
+      background: transparent;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.3em;
+    }
+    .top-title {
+      font-size: 2.1rem; font-weight: 700; color: var(--primary); letter-spacing: 1.2px;
+      text-shadow: 0 0 12px #223b6040;
+    }
+    .top-user {
+      font-size: 1.09rem; color: var(--text-light); font-weight: 500;
+      background: #223b60; border-radius: 999px; padding: 0.45em 1.2em; margin-right: 1.2em;
+      box-shadow: 0 0 10px #223b6030;
+      display: flex; align-items: center; gap: 0.5em;
+    }
+    .logout-btn {
+      background: var(--danger); color: #fff;
+      font-size: 1rem; font-weight: 700; border: none; border-radius: 999px;
+      box-shadow: 0 0 10px #223b6030;
+      padding: 0.55em 1.5em; cursor: pointer; transition: background 0.17s, color 0.17s, transform 0.16s;
+    }
+    .logout-btn:hover { background: #fd4141; color: #fff; transform: scale(1.03);}
+    .dashboard-cards {
+      display: flex; gap: 2.3em;
+      margin-bottom: 2em;
+    }
+    .card {
+      background: var(--bg-dark); border-radius: 15px;
+      box-shadow: 0 0 18px #223b6020;
+      padding: 1.2em 1.3em;
+      min-width: 180px; min-height: 130px;
+      display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
+      position: relative;
+    }
+    .card-title {
+      font-size: 1.13em; font-weight: 700; color: var(--primary); margin-bottom: 0.2em; letter-spacing: 0.5px; display: flex; align-items: center; gap: 0.6em;
+    }
+    .card-value {
+      font-size: 2.2em; font-weight: 900; color: var(--text-light); margin-bottom: 0.1em;
+    }
+    .card-desc {
+      font-size: 1.02em; color: #bcdcffc0; font-weight: 500; margin-bottom: 0; margin-top: 0.2em;
+    }
+    /* Chart Fake */
+    .chart-fake {
+      width: 96%; height: 74px; margin-top: 1em;
+      background: linear-gradient(135deg, #2196f340 60%, #223b6040 100%);
+      border-radius: 9px; box-shadow: 0 0 10px #223b6010;
+      position: relative; overflow: hidden;
+    }
+    .chart-fake::after {
+      content: '';
+      display: block;
+      position: absolute; left: 10%; top: 30%;
+      width: 75%; height: 22px;
+      background: none;
+      border-bottom: 2px dashed #2196f3c0;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #2196f380;
+    }
+    /* Alunos Section */
+    .section-box {
+      background: var(--bg-dark); border-radius: 15px;
+      box-shadow: 0 0 18px #223b6020;
+      padding: 2em 2em 1.5em 2em; margin-bottom: 1.5em;
+      min-width: 330px; max-width: 650px;
+      display: flex; flex-direction: column; align-items: flex-start; position: relative;
+    }
+    .section-title {
+      font-size: 1.25em; font-weight: 700; color: var(--primary); margin-bottom: 0.5em; letter-spacing: 0.8px; display: flex; align-items: center; gap: 0.5em;
+    }
+    /* Gerador de Senha */
+    .senha-box {
+      margin-top: 1.1em; display: flex; align-items: center; gap: 1em;
+    }
+    .senha-value {
+      font-family: 'Montserrat', monospace; font-size: 1.15em; background: #181818; color: var(--success); padding: 0.3em 0.9em; border-radius: 999px; border: 2px solid #223b60; letter-spacing: 0.15em; min-width: 120px;
+      user-select: all;
+    }
+    .senha-btn {
+      font-size: 1.03em; padding: 0.45em 1.3em; border-radius: 999px; background: var(--primary-dark); color: #fff; border: none; font-weight: 700; cursor: pointer; transition: background 0.15s;
+    }
+    .senha-btn:hover { background: var(--primary);}
+    /* Tabela de alunos */
+    .alunos-table {
+      margin-top: 1.4em; width: 100%; border-collapse: collapse; font-size: 1em;
+    }
+    .alunos-table th, .alunos-table td {
+      padding: 0.45em 1em; border-bottom: 1px solid #223b6028;
+    }
+    .alunos-table th {
+      color: var(--primary); font-weight: 700; background: #181818;
+    }
+    .alunos-table td {
+      color: var(--text-light);
+    }
+    .aluno-remove-btn {
+      color: var(--danger); background: none; border: none; font-size: 1.05em; font-weight: 700; cursor: pointer; margin-left: 0.7em;
+    }
+    .aluno-remove-btn:hover { text-decoration: underline; }
+    /* Add aluno */
+    .add-aluno-row {
+      margin-top: 1em; display: flex; align-items: center; gap: 0.65em;
+    }
+    .add-input {
+      font-size: 1em; padding: 0.33em 1em; border-radius: 999px; border: 1.7px solid var(--primary-dark);
+      background: #181818; color: #fff; outline: none; min-width: 120px;
+    }
+    .add-btn {
+      font-size: 1em; background: var(--primary-dark); color: #fff; border: none; border-radius: 999px; padding: 0.33em 1.1em; font-weight: 700; cursor: pointer; transition: background 0.15s;
+    }
+    .add-btn:hover { background: var(--primary);}
+    /* Conteúdos */
+    .conteudos-list {
+      margin-top: 1.2em;
+    }
+    .conteudo-item {
+      background: #181818; border-radius: 10px; box-shadow: 0 0 8px #2196f320;
+      padding: 1.1em 1.2em; margin-bottom: 0.8em; color: var(--text-light);
+      display: flex; align-items: center; gap: 1.2em; justify-content: space-between;
+    }
+    .conteudo-info { flex: 1;}
+    .conteudo-title { color: var(--primary); font-weight: 700;}
+    .conteudo-edit-btn {
+      background: var(--primary-dark); color: #fff; border: none; border-radius: 9px; padding: 0.45em 1.1em; font-size: 1em; font-weight: 700; cursor: pointer; transition: background 0.14s;
+    }
+    .conteudo-edit-btn:hover { background: var(--primary);}
+    /* Responsive */
+    @media (max-width: 900px) {
+      .panel-main { width: 98vw; height: 99vh;}
+      .panel-content { padding: 1em 0.6em 1em 0.6em;}
+      .top-title { font-size: 1.5rem;}
+      .dashboard-cards { flex-direction: column; gap: 1.1em;}
+    }
+    @media (max-width: 700px) {
+      .login-box { min-width: 90vw; flex-direction: column; padding: 1rem 0.6rem 1rem 0.6rem;}
+      .login-info { border-right: none; padding-right: 0;}
+      .login-form { padding-left: 0; }
+      .panel-main { flex-direction: column; width: 99vw; height: 99vh;}
+      .sidebar { flex-direction: row; width: auto; height: 68px; border-radius: 0 0 18px 18px;}
+      .sidebar-logo { margin-bottom: 0;}
+    }
+  </style>
+</head>
+<body>
+  <!-- Login -->
+  <div id="login-wrapper" class="login-wrapper">
+    <div class="login-box">
+      <div class="login-info">
+        <div class="login-logo">
+          <svg viewBox="0 0 32 32" fill="none"><polygon points="0,0 17,30 32,0 25,0 17,16 7,0" fill="#2196f3"/></svg>
+        </div>
+        <div class="login-title">Bem-vindo!</div>
+        <div class="login-subtitle">Acesse o painel de administração<br>para gerenciar o site.</div>
+      </div>
+      <div class="login-form">
+        <div class="form-label">Login do Administrador</div>
+        <label class="form-label" for="admin
